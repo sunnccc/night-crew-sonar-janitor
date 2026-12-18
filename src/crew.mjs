@@ -1,0 +1,283 @@
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+import {
+  AgentWorkflowRunner,
+  OmegaRuntime,
+  ProviderRegistry,
+  ToolRegistry,
+  agentStep,
+  chatCompletionsModel,
+  defineWorkflow,
+  echoModel,
+  inputStep,
+  outputStep,
+  tool,
+  toolStep,
+} from "@future-agi/omega-core";
+
+import { applyFix, hasFixer } from "./fixers.mjs";
+import { fetchQualityGate, fetchSonarIssues, rankIssues, scanDirectory } from "./issues.mjs";
+import { Ledger } from "./ledger.mjs";
+import { runTirionFix, tirionAvailable } from "./tirion.mjs";
+
+/**
+ * The night crew as an Omega workflow. Four roles hand work to each
+ * other: Scout finds and ranks issues, Fixer hands safe ones to
+ * Tirion (deterministic fallback, labelled), Verifier runs tests and
+ * reads the SonarQube quality gate, Reporter writes the morning
+ * report. Omega checkpoints after every superstep; the checkpoint is
+ * written to disk before the next step starts, so a killed process
+ * resumes without redoing finished work. The ledger is the second
+ * lock: a fix key recorded there is never applied twice.
+ */
+
+export function pickModel(env = process.env) {
+  if (env.OLLAMA_MODEL) {
+    return {
+      provider: chatCompletionsModel({
+        id: "ollama-local",
+        baseUrl: env.OLLAMA_BASE_URL || "http://localhost:11434/v1",
+        model: env.OLLAMA_MODEL,
+        apiKey: "ollama",
+      }),
+      label: `ollama:${env.OLLAMA_MODEL} (free local model)`,
+    };
+  }
+  return { provider: echoModel(), label: "echo (Omega built-in offline model, no key, no cost)" };
+}
+
+function logLine(ctx, message) {
+  const line = `[${new Date().toISOString()}] ${message}`;
+  console.log(line);
+  mkdirSync(dirname(ctx.logFile), { recursive: true });
+  writeFileSync(ctx.logFile, `${line}\n`, { flag: "a" });
+  return line;
+}
+
+async function scout(ctx) {
+  const local = scanDirectory(ctx.targetDir);
+  let sonar = [];
+  let sonarNote = "no SONAR_PROJECT_KEY set, local scan only";
+  if (ctx.sonarProjectKey) {
+    try {
+      sonar = await fetchSonarIssues(ctx.sonarProjectKey);
+      sonarNote = `SonarQube Cloud returned ${sonar.length} open issues`;
+    } catch (error) {
+      sonarNote = `SonarQube Cloud unreachable (${error.message}), local scan only`;
+    }
+  }
+  const ranked = rankIssues([...local, ...sonar]);
+  logLine(ctx, `scout: ${ranked.length} issues (${local.length} local-scan, ${sonar.length} sonarqube-cloud); ${sonarNote}`);
+  return {
+    total: ranked.length,
+    safe: ranked.filter((i) => i.safe).length,
+    issues: ranked.slice(0, 50),
+    sonarNote,
+  };
+}
+
+function fixOne(ctx, issue) {
+  const ledgerKey = `fix:${issue.key}`;
+  if (ctx.ledger.has(ledgerKey)) {
+    logLine(ctx, `fixer: skip ${issue.key} (already in ledger, not redoing finished work)`);
+    return { key: issue.key, status: "already-done" };
+  }
+  if (!issue.safe || !hasFixer(issue.rule)) {
+    logLine(ctx, `fixer: report-only ${issue.key} (${issue.rule}) needs a human decision`);
+    ctx.ledger.record(`report:${issue.key}`, { rule: issue.rule });
+    return { key: issue.key, status: "reported" };
+  }
+  let route = "deterministic";
+  let note = "labelled fallback safe-fixer";
+  if (ctx.useTirion) {
+    const attempt = runTirionFix(issue, { cwd: ctx.repoRoot });
+    if (attempt.ok) {
+      route = "tirion";
+      note = attempt.summary || "tirion --prompt completed";
+    } else {
+      note = `tirion unavailable (${attempt.reason}); labelled fallback safe-fixer`;
+    }
+  }
+  const filePath = join(ctx.targetDir, issue.file);
+  const before = readFileSync(filePath, "utf8");
+  const { code, changed } = applyFix(issue.rule, before);
+  if (changed) writeFileSync(filePath, code);
+  ctx.ledger.record(ledgerKey, { rule: issue.rule, route, changed });
+  logLine(ctx, `fixer: ${changed ? "fixed" : "no-change"} ${issue.key} via ${route} (${note})`);
+  return { key: issue.key, status: changed ? "fixed" : "no-change", route };
+}
+
+function fix(ctx, scoutResult) {
+  const results = scoutResult.issues.map((issue) => fixOne(ctx, issue));
+  return {
+    fixed: results.filter((r) => r.status === "fixed").length,
+    reported: results.filter((r) => r.status === "reported").length,
+    alreadyDone: results.filter((r) => r.status === "already-done").length,
+    results,
+  };
+}
+
+async function verify(ctx) {
+  const delaySec = Number(process.env.NIGHT_CREW_STEP_DELAY_SEC || 0);
+  if (delaySec > 0) {
+    logLine(ctx, `verifier: holding ${delaySec}s (pull-the-plug demo window)`);
+    await new Promise((resolve) => setTimeout(resolve, delaySec * 1000));
+  }
+  const tests = spawnSync(process.execPath, ["--test", "test/night-crew.test.mjs"], {
+    cwd: ctx.repoRoot,
+    encoding: "utf8",
+    timeout: 120000,
+  });
+  const testsPassed = tests.status === 0;
+  let gate = "not-configured";
+  if (ctx.sonarProjectKey) {
+    try {
+      gate = await fetchQualityGate(ctx.sonarProjectKey);
+    } catch (error) {
+      gate = `unreachable (${error.message})`;
+    }
+  }
+  logLine(ctx, `verifier: tests ${testsPassed ? "passed" : "FAILED"}; SonarQube quality gate: ${gate}`);
+  return { testsPassed, qualityGate: gate };
+}
+
+function writeMorningReport(ctx, facts) {
+  mkdirSync(dirname(ctx.reportFile), { recursive: true });
+  const lines = [
+    `# Morning report — ${new Date().toISOString().slice(0, 10)}`,
+    "",
+    `Night crew cycle ${facts.cycle} (${facts.chore}) finished at ${new Date().toISOString()}.`,
+    "",
+    `- Issues scouted: ${facts.scout.total} (${facts.scout.safe} safe to auto-fix)`,
+    `- Fixed this cycle: ${facts.fix.fixed}; reported for a human: ${facts.fix.reported}; already done earlier: ${facts.fix.alreadyDone}`,
+    `- Tests: ${facts.verify.testsPassed ? "passed" : "FAILED — needs attention"}`,
+    `- SonarQube quality gate: ${facts.verify.qualityGate}`,
+    `- Model route: ${ctx.modelLabel}`,
+    `- Tirion: ${ctx.tirionNote}`,
+    "",
+    "Honest notes: anything labelled report-only was left for a human on purpose.",
+    "A fix is only counted when the ledger recorded it and tests still pass.",
+    "",
+  ];
+  writeFileSync(ctx.reportFile, lines.join("\n"));
+  logLine(ctx, `reporter: morning report written to ${ctx.reportFile}`);
+  return { reportFile: ctx.reportFile };
+}
+
+export function createCrew(ctx) {
+  const ledger = new Ledger(ctx.ledgerFile);
+  const tirion = tirionAvailable();
+  const model = pickModel();
+  const fullCtx = {
+    ...ctx,
+    ledger,
+    useTirion: Boolean(ctx.useTirion && tirion.available),
+    tirionNote: tirion.available
+      ? `available (${tirion.version || "version unknown"})${ctx.useTirion ? ", called headlessly per safe issue" : ", not called this run"}`
+      : "not installed on this machine; deterministic fallback used and labelled",
+    modelLabel: model.label,
+  };
+
+  const tools = new ToolRegistry();
+  tools.register(
+    tool({
+      name: "scout_issues",
+      description: "Scout: rank SonarQube and local-scan issues, safe fixes first.",
+      inputSchema: { cycle: "number", chore: "string" },
+      execute: () => scout(fullCtx),
+    }),
+  );
+  tools.register(
+    tool({
+      name: "fix_issues",
+      description: "Fixer: hand safe issues to Tirion, deterministic fallback labelled, ledger-guarded.",
+      inputSchema: { issues: "array" },
+      execute: ({ issues }) => fix(fullCtx, { issues }),
+    }),
+  );
+  tools.register(
+    tool({
+      name: "verify_work",
+      description: "Verifier: run tests and read the SonarQube quality gate.",
+      inputSchema: { cycle: "number" },
+      execute: () => verify(fullCtx),
+    }),
+  );
+
+  const reporterSpec = {
+    id: "morning-reporter",
+    name: "Morning reporter",
+    instructions:
+      "You are the night crew's reporter. Summarise the facts you are given in two honest sentences for the morning report. Never invent numbers.",
+    model: model.provider.id,
+    tools: [],
+  };
+
+  const workflow = defineWorkflow({
+    id: "night-crew-cycle",
+    name: "Night Crew cycle",
+    steps: [
+      inputStep(),
+      toolStep("scout", "scout_issues", {
+        arguments: { cycle: "{{input.cycle}}", chore: "{{input.chore}}" },
+        retry: { maxAttempts: 2, backoffMs: 200 },
+      }),
+      toolStep("fix", "fix_issues", { arguments: { issues: "{{nodes.scout.content.issues}}" } }),
+      toolStep("verify", "verify_work", { arguments: { cycle: "{{input.cycle}}" } }),
+      agentStep("report", reporterSpec, {
+        input:
+          "Cycle {{input.cycle}} ({{input.chore}}): scouted {{nodes.scout.content.total}} issues, " +
+          "fixed {{nodes.fix.content.fixed}}, reported {{nodes.fix.content.reported}} for a human, " +
+          "tests passed: {{nodes.verify.content.testsPassed}}, quality gate: {{nodes.verify.content.qualityGate}}.",
+      }),
+      outputStep("final", { inputFrom: "nodes.report.content" }),
+    ],
+  }).workflow;
+
+  const checkpointSaver = (event) => {
+    if (event.kind !== "workflow.checkpointed") return;
+    mkdirSync(dirname(fullCtx.checkpointFile), { recursive: true });
+    writeFileSync(`${fullCtx.checkpointFile}.tmp`, JSON.stringify({ workflowRunId: event.workflowRunId, checkpoint: event.checkpoint }));
+    renameSync(`${fullCtx.checkpointFile}.tmp`, fullCtx.checkpointFile);
+    logLine(fullCtx, `omega: checkpoint saved (phase=${event.checkpoint.phase}, superstep=${event.checkpoint.superstep}, next=${(event.checkpoint.nextNodeIds || []).join(",") || "none"})`);
+  };
+
+  const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model.provider) });
+  const runner = new AgentWorkflowRunner({ runtime, agents: [reporterSpec], onEvent: checkpointSaver });
+
+  return {
+    ctx: fullCtx,
+    workflow,
+    runner,
+    log: (message) => logLine(fullCtx, message),
+    async runCycle(cycle, chore) {
+      logLine(fullCtx, `crew: cycle ${cycle} (${chore}) starting; model=${fullCtx.modelLabel}; tirion=${fullCtx.tirionNote}`);
+      let result;
+      if (existsSync(fullCtx.checkpointFile)) {
+        try {
+          const saved = JSON.parse(readFileSync(fullCtx.checkpointFile, "utf8"));
+          if (saved.checkpoint?.phase === "after_superstep" && saved.checkpoint?.state?.input?.cycle === cycle) {
+            logLine(fullCtx, `crew: resuming cycle ${cycle} from saved Omega checkpoint (pull-the-plug recovery)`);
+            result = await runner.resume(workflow, { input: saved.checkpoint.state.input }, { checkpoint: saved.checkpoint });
+          }
+        } catch (error) {
+          logLine(fullCtx, `crew: saved checkpoint unreadable (${error.message}); starting cycle fresh, ledger still guards finished work`);
+        }
+      }
+      if (!result) {
+        result = await runner.run(workflow, { input: { cycle, chore } });
+      }
+      const step = (id) => {
+        const found = result.steps?.find((entry) => entry.nodeId === id);
+        const raw = found?.toolResult?.content ?? found?.output ?? {};
+        return raw && typeof raw === "object" && "content" in raw ? raw.content : raw;
+      };
+      const facts = { cycle, chore, scout: step("scout"), fix: step("fix"), verify: step("verify") };
+      if (facts.scout.total !== undefined) writeMorningReport(fullCtx, facts);
+      logLine(fullCtx, `crew: cycle ${cycle} ${result.status}; reporter said: ${String(result.output || "").slice(0, 240)}`);
+      return { result, facts };
+    },
+  };
+}

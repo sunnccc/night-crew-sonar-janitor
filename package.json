@@ -1,1 +1,20 @@
-{"dependencies":{"@future-agi/omega-core":"^1.5.0","@future-agi/omega-memory":"^1.5.0","@future-agi/omega-sdk":"^1.5.0"},"description":"Omega agents that fix SonarQube tech debt overnight with Tirion and leave a morning report.","engines":{"node":">=22.18"},"name":"night-crew-sonar-janitor","private":true,"scripts":{"demo":"node src/main.mjs --mode demo","night":"node src/main.mjs --mode night","test":"node --test test/"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "@future-agi/omega-core": "^1.5.0",
+    "@future-agi/omega-memory": "^1.5.0",
+    "@future-agi/omega-sdk": "^1.5.0"
+  },
+  "description": "Omega agents that fix SonarQube tech debt overnight with Tirion and leave a morning report.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "name": "night-crew-sonar-janitor",
+  "private": true,
+  "scripts": {
+    "demo": "node src/main.mjs --mode demo",
+    "night": "node src/main.mjs --mode night",
+    "test": "node --test test/*.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

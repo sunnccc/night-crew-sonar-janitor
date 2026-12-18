@@ -2,3 +2,8 @@ node_modules/
 .env
 *.log
 runs/*.checkpoint.json
+runs/*.log
+runs/*.json
+runs/*.jsonl
+runs/morning-report-*.md
+coverage/

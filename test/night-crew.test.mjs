@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync } from "node:fs";
+import { appendFileSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -47,7 +47,9 @@ test("ledger records once and survives a torn last line", () => {
   assert.equal(ledger.record("fix:a", { route: "deterministic" }), true);
   assert.equal(ledger.record("fix:a"), false);
   assert.ok(ledger.has("fix:a"));
+  appendFileSync(file, '{"key":"fix:torn","at":"2026-');
   const reopened = new Ledger(file);
+  assert.equal(reopened.has("fix:torn"), false);
   assert.ok(reopened.has("fix:a"));
   assert.equal(reopened.size, 1);
   assert.match(readFileSync(file, "utf8"), /"key":"fix:a"/);
@@ -64,7 +66,7 @@ test("sonar API helpers map public responses", async () => {
   assert.equal(await fetchQualityGate("p", fakeFetch), "OK");
   const issues = await fetchSonarIssues("p", fakeFetch);
   assert.equal(issues[0].source, "sonarqube-cloud");
-  assert.equal(issues[0].safe, false);
+  assert.equal(issues[0].safe, true); // S1440 is a known mechanical rule
 });
 
 test("tirion bridge reports absence honestly and builds a scoped prompt", () => {
@@ -95,4 +97,35 @@ test("sample target behaviour is pinned before and after fixes", () => {
   assert.equal(parseCoupon("not json"), null);
   assert.equal(applyCoupon(50, null), 50);
   assert.equal(applyCoupon(50, { amount: 80 }), 0);
+});
+
+test("crew runs a full Omega cycle on a temp target and writes a report", async () => {
+  const { createCrew } = await import("../src/crew.mjs");
+  const { mkdirSync, writeFileSync, existsSync } = await import("node:fs");
+  const dir = mkdtempSync(join(tmpdir(), "night-crew-cycle-"));
+  const target = join(dir, "target");
+  mkdirSync(target);
+  writeFileSync(join(target, "a.mjs"), 'var x = 1;\nif (x == "1") { x = 2; }\nexport { x };\n');
+  mkdirSync(join(dir, "test"));
+  writeFileSync(join(dir, "test", "night-crew.test.mjs"), 'import test from "node:test";\ntest("ok", () => {});\n');
+  const crew = createCrew({
+    repoRoot: dir,
+    targetDir: target,
+    logFile: join(dir, "runs", "night.log"),
+    reportFile: join(dir, "runs", "morning-report.md"),
+    ledgerFile: join(dir, "runs", "ledger.jsonl"),
+    checkpointFile: join(dir, "runs", "checkpoint.json"),
+    stateFile: join(dir, "runs", "state.json"),
+    sonarProjectKey: "",
+    useTirion: false,
+  });
+  const { result, facts } = await crew.runCycle(1, "sonar-issues");
+  assert.equal(result.status, "succeeded");
+  assert.equal(facts.scout.total, 2);
+  assert.ok(facts.fix.fixed >= 1);
+  assert.equal(facts.verify.testsPassed, true);
+  assert.ok(existsSync(join(dir, "runs", "morning-report.md")));
+  const second = await crew.runCycle(2, "sonar-issues");
+  assert.equal(second.result.status, "succeeded");
+  assert.equal(second.facts.scout.total, 0);
 });

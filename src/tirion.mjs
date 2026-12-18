@@ -30,7 +30,7 @@ export function tirionAvailable(bin, spawnImpl = spawnSync) {
 export function buildTirionPrompt(issue) {
   return [
     `Fix exactly one code-quality issue and nothing else.`,
-    `File: ${issue.file}, line ${issue.line}.`,
+    `File: sample-target/${issue.file}, line ${issue.line}.`,
     `Rule: ${issue.sonarRule} (${issue.rule}). ${issue.message}`,
     `Make the smallest change that resolves it, keep behaviour identical,`,
     `do not reformat unrelated code, and run the tests if you can.`,
@@ -43,7 +43,7 @@ export function runTirionFix(issue, { cwd, bin, spawnImpl = spawnSync } = {}) {
   const run = spawnImpl(bin, ["--prompt", prompt], {
     cwd,
     encoding: "utf8",
-    timeout: 10 * 60 * 1000,
+    timeout: 3 * 60 * 1000,
   });
   if (run.error) {
     return { ok: false, route: "tirion", reason: `tirion could not start: ${run.error.message}` };

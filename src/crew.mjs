@@ -50,7 +50,7 @@ export function pickModel(env = process.env) {
 
 function logLine(ctx, message) {
   const line = `[${new Date().toISOString()}] ${message}`;
-  console.log(line);
+  process.stdout.write(`${line}\n`);
   mkdirSync(dirname(ctx.logFile), { recursive: true });
   writeFileSync(ctx.logFile, `${line}\n`, { flag: "a" });
   return line;
@@ -80,7 +80,7 @@ async function scout(ctx) {
 
 function fixOne(ctx, issue) {
   const ledgerKey = `fix:${issue.key}`;
-  if (ctx.ledger.has(ledgerKey)) {
+  if (ctx.ledger.has(ledgerKey) || ctx.ledger.has(`report:${issue.key}`)) {
     logLine(ctx, `fixer: skip ${issue.key} (already in ledger, not redoing finished work)`);
     return { key: issue.key, status: "already-done" };
   }
@@ -89,21 +89,30 @@ function fixOne(ctx, issue) {
     ctx.ledger.record(`report:${issue.key}`, { rule: issue.rule });
     return { key: issue.key, status: "reported" };
   }
+  const filePath = join(ctx.targetDir, issue.file);
+  const before = readFileSync(filePath, "utf8");
+  if (!ctx.snapshots.has(filePath)) ctx.snapshots.set(filePath, before);
   let route = "deterministic";
   let note = "labelled fallback safe-fixer";
+  let changed = false;
   if (ctx.useTirion) {
     const attempt = runTirionFix(issue, { cwd: ctx.repoRoot });
-    if (attempt.ok) {
+    const afterTirion = readFileSync(filePath, "utf8");
+    if (attempt.ok && afterTirion !== before) {
       route = "tirion";
-      note = attempt.summary || "tirion --prompt completed";
+      changed = true;
+      note = `tirion --prompt changed the file; its edit is kept as-is (${attempt.summary || "no summary"})`;
+    } else if (attempt.ok) {
+      note = "tirion ran but changed nothing; labelled fallback safe-fixer";
     } else {
       note = `tirion unavailable (${attempt.reason}); labelled fallback safe-fixer`;
     }
   }
-  const filePath = join(ctx.targetDir, issue.file);
-  const before = readFileSync(filePath, "utf8");
-  const { code, changed } = applyFix(issue.rule, before);
-  if (changed) writeFileSync(filePath, code);
+  if (!changed) {
+    const result = applyFix(issue.rule, readFileSync(filePath, "utf8"));
+    changed = result.changed;
+    if (changed) writeFileSync(filePath, result.code);
+  }
   ctx.ledger.record(ledgerKey, { rule: issue.rule, route, changed });
   logLine(ctx, `fixer: ${changed ? "fixed" : "no-change"} ${issue.key} via ${route} (${note})`);
   return { key: issue.key, status: changed ? "fixed" : "no-change", route };
@@ -131,6 +140,12 @@ async function verify(ctx) {
     timeout: 120000,
   });
   const testsPassed = tests.status === 0;
+  if (!testsPassed && ctx.snapshots.size > 0) {
+    for (const [filePath, original] of ctx.snapshots) writeFileSync(filePath, original);
+    ctx.ledger.record(`rollback:${Date.now()}`, { files: [...ctx.snapshots.keys()] });
+    logLine(ctx, `verifier: tests FAILED, rolled back ${ctx.snapshots.size} file(s) to pre-cycle state; fixes are not accepted`);
+  }
+  ctx.snapshots.clear();
   let gate = "not-configured";
   if (ctx.sonarProjectKey) {
     try {
@@ -173,6 +188,7 @@ export function createCrew(ctx) {
   const fullCtx = {
     ...ctx,
     ledger,
+    snapshots: new Map(),
     useTirion: Boolean(ctx.useTirion && tirion.available),
     tirionNote: tirion.available
       ? `available (${tirion.version || "version unknown"})${ctx.useTirion ? ", called headlessly per safe issue" : ", not called this run"}`
@@ -276,6 +292,10 @@ export function createCrew(ctx) {
       };
       const facts = { cycle, chore, scout: step("scout"), fix: step("fix"), verify: step("verify") };
       if (facts.scout.total !== undefined) writeMorningReport(fullCtx, facts);
+      if (result.status === "succeeded") {
+        try { renameSync(fullCtx.checkpointFile, `${fullCtx.checkpointFile}.done`); } catch { /* no checkpoint to clear */ }
+        writeFileSync(fullCtx.stateFile, JSON.stringify({ nextCycle: cycle + 1, updatedAt: new Date().toISOString() }));
+      }
       logLine(fullCtx, `crew: cycle ${cycle} ${result.status}; reporter said: ${String(result.output || "").slice(0, 240)}`);
       return { result, facts };
     },

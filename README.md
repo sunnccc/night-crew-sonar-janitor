@@ -8,23 +8,38 @@ morning report. Built for the WeMakeDevs Night Shift hackathon
 
 ## How it works
 
-1. **Scout** (Omega agent) — reads open issues from SonarQube Cloud
-   (public API) and from the bundled sample target, ranks the safe,
-   mechanical ones first.
-2. **Fixer** (Omega agent) — hands each safe issue to Tirion
-   headlessly (`tirion --prompt ...`) and records exactly what
-   changed. If Tirion or a model is unavailable, a deterministic
-   safe-fixer runs instead and the log says so plainly.
-3. **Verifier** (Omega agent) — runs the test suite and checks the
-   SonarQube quality gate. A fix is only accepted when tests pass
-   and the gate stays green.
-4. **Reporter** (Omega agent) — writes the morning report: what was
-   fixed, what was skipped and why, what needs a human.
+Four roles hand work to each other in one Omega workflow
+(`@future-agi/omega-core`, checkpoints after every superstep):
 
-Progress is checkpointed to disk after every step (Omega workflow
-checkpoints plus an idempotent side-effect ledger), so killing the
+1. **Scout** (Omega tool step) — reads open issues from SonarQube
+   Cloud's public API when `SONAR_PROJECT_KEY` is set, plus a small
+   local scanner over the target directory covering the same
+   mechanical rule families (loose equality, `var`, empty catch,
+   leftover console output, TODO debt). Local findings are labelled
+   `source: "local-scan"` in every log line, never passed off as
+   Sonar output. Safe mechanical fixes are ranked first.
+2. **Fixer** (Omega tool step) — hands each safe issue to Tirion
+   headlessly (`tirion --prompt ...`, on by default; `--no-tirion`
+   opts out). If Tirion edits the file, its edit is kept as-is and
+   the ledger records `route: "tirion"`. If Tirion or its model is
+   unavailable or changes nothing, a deterministic safe-fixer runs
+   instead and the log says so plainly (`route: "deterministic"`).
+   Issues that need judgement (empty catch, TODO debt, Sonar issues
+   outside the known mechanical rules) are reported for a human,
+   never guessed at.
+3. **Verifier** (Omega tool step) — runs the test suite and reads
+   the SonarQube quality gate. If tests fail, every file touched
+   this cycle is rolled back to its pre-cycle state and the fixes
+   are not accepted.
+4. **Reporter** (Omega agent step) — summarises the cycle facts;
+   the crew writes them to a morning report in `runs/`.
+
+Progress is checkpointed to disk after every superstep, and an
+append-only ledger records every finished fix, so killing the
 process mid-job and restarting resumes from the last saved step
-without redoing finished work — the pull-the-plug test.
+without redoing finished work — the pull-the-plug test. A night run
+also saves its next cycle number, so a restart continues the shift
+instead of starting over.
 
 ## Run it
 
@@ -32,27 +47,55 @@ Requires Node.js 22.18+.
 
 ```sh
 npm install
-npm test            # unit tests
-npm run demo        # short end-to-end run on the sample target
-npm run night       # long unattended run, timestamped log in runs/
+npm test                 # unit + full-cycle tests
+npm run reset-fixture    # restore the dirty sample + clear run state
+npm run demo             # one short end-to-end cycle on the sample
+npm run night            # unattended long run (6.5h, log in runs/)
 ```
 
-Optional: install Tirion and a free local model (Ollama) so the
-Fixer can call `tirion --prompt`. Without them the deterministic
-safe-fixer still runs and every log line is labelled with which
-route was taken. No paid model is ever required.
+The demo edits `sample-target/pricing.mjs` (that is the point);
+run `npm run reset-fixture` to restore it before running again.
+`sample-target/` is an intentionally dirty fixture, which is why
+`sonar-project.properties` excludes it from Sonar analysis of the
+product code in `src/`.
+
+### Pull-the-plug test
+
+```sh
+npm run reset-fixture
+NIGHT_CREW_STEP_DELAY_SEC=8 npm run demo   # kill it (Ctrl-C / SIGKILL) during the verifier hold
+npm run demo                              # resumes from the Omega checkpoint, fixes are not redone
+```
+
+Watch for `resuming cycle 1 from saved Omega checkpoint` and check
+`runs/ledger.jsonl`: fix timestamps predate the kill.
+
+### Configuration (all optional, no paid model ever)
+
+| Variable | Meaning |
+|---|---|
+| `SONAR_PROJECT_KEY` | SonarQube Cloud project key; enables issue + quality-gate reads |
+| `OLLAMA_MODEL` | Free local model for the Reporter agent, e.g. `qwen2.5-coder:1.5b` |
+| `OLLAMA_BASE_URL` | Default `http://localhost:11434/v1` |
+| `TIRION_BIN` | Tirion binary path if not on `PATH` or in `~/.local/bin` |
+
+Without `OLLAMA_MODEL`, the Reporter runs on Omega's built-in echo
+model (free, offline) and the log labels it as such. Tirion needs a
+model too: a free local one via Ollama is the supported route.
 
 ## Layout
 
-- `src/` — Omega workflow, agents, tools, checkpoint/ledger code
-- `sample-target/` — a small JS project with typical Sonar-style
-  issues and tests, used for the demo and the long run
-- `runs/` — timestamped run logs and morning reports
-- `test/` — unit tests
+- `src/` — Omega workflow (`crew.mjs`), Scout (`issues.mjs`),
+  safe-fixers (`fixers.mjs`), Tirion bridge (`tirion.mjs`),
+  ledger (`ledger.mjs`), entry point (`main.mjs`)
+- `sample-target/` — dirty fixture the crew fixes at runtime
+- `runs/` — timestamped run logs, ledger, checkpoints, morning reports
+- `test/` — unit tests plus a full Omega cycle test
+- `docs/build-log.md` — tools disclosure and Tirion session record
 
 ## Tools disclosure
 
-Built with Tirion (Sonar's coding agent) as the main tool, running
-on Omega (`@future-agi/omega-core`). Other AI assistance used for
-planning and review is disclosed here as required; see
-`docs/build-log.md` for the session-by-session record.
+Built with Tirion (Sonar's coding agent) and running on Omega.
+Other AI assistance used for planning, drafting and review is
+disclosed in `docs/build-log.md`, session by session, as the
+hackathon rules require.

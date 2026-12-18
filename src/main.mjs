@@ -18,8 +18,8 @@ import { createCrew } from "./crew.mjs";
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHORES = ["sonar-issues", "sonar-issues", "verify-and-report", "sonar-issues"];
 
-function parseArgs(argv) {
-  const args = { mode: "demo", hours: 6.5, cycles: null, intervalSec: null, useTirion: false };
+export function parseArgs(argv) {
+  const args = { mode: "demo", hours: 6.5, cycles: null, intervalSec: null, useTirion: true };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--mode") args.mode = argv[++i];
@@ -27,6 +27,7 @@ function parseArgs(argv) {
     else if (arg === "--cycles") args.cycles = Number(argv[++i]);
     else if (arg === "--interval-sec") args.intervalSec = Number(argv[++i]);
     else if (arg === "--use-tirion") args.useTirion = true;
+    else if (arg === "--no-tirion") args.useTirion = false;
   }
   return args;
 }
@@ -44,6 +45,7 @@ async function main() {
     reportFile: join(runsDir, `morning-report-${stamp}.md`),
     ledgerFile: join(runsDir, "ledger.jsonl"),
     checkpointFile: join(runsDir, "checkpoint.json"),
+    stateFile: join(runsDir, "state.json"),
     sonarProjectKey: process.env.SONAR_PROJECT_KEY || "",
     useTirion: args.useTirion,
   });
@@ -52,16 +54,25 @@ async function main() {
   const intervalSec = args.intervalSec ?? (args.mode === "night" ? 15 * 60 : 0);
   crew.log(
     `night-crew: mode=${args.mode} cycles=${totalCycles} intervalSec=${intervalSec} ` +
-      `plannedDurationHours=${((totalCycles * intervalSec) / 3600).toFixed(2)}`,
+      `plannedSleepHours=${((Math.max(0, totalCycles - 1) * intervalSec) / 3600).toFixed(2)}`,
   );
 
-  for (let cycle = 1; cycle <= totalCycles; cycle += 1) {
+  let startCycle = 1;
+  try {
+    const { readFileSync } = await import("node:fs");
+    const state = JSON.parse(readFileSync(join(runsDir, "state.json"), "utf8"));
+    if (args.mode === "night" && Number.isInteger(state.nextCycle) && state.nextCycle > 1) {
+      startCycle = state.nextCycle;
+      crew.log(`night-crew: resuming night run at cycle ${startCycle} from saved state`);
+    }
+  } catch { /* fresh run */ }
+  for (let cycle = startCycle; cycle < startCycle + totalCycles; cycle += 1) {
     const chore = CHORES[(cycle - 1) % CHORES.length];
     const { result } = await crew.runCycle(cycle, chore);
     if (result.status !== "succeeded") {
       crew.log(`night-crew: cycle ${cycle} ended with status ${result.status}; continuing to next cycle`);
     }
-    if (cycle < totalCycles && intervalSec > 0) {
+    if (cycle < startCycle + totalCycles - 1 && intervalSec > 0) {
       crew.log(`night-crew: sleeping ${intervalSec}s before cycle ${cycle + 1} (unattended)`);
       await sleep(intervalSec * 1000);
     }
@@ -69,7 +80,7 @@ async function main() {
   crew.log("night-crew: shift complete; morning report is ready");
 }
 
-main().catch((error) => {
-  console.error(`[${new Date().toISOString()}] night-crew: fatal: ${error.stack || error.message}`);
+if (process.argv[1] && process.argv[1].endsWith("main.mjs")) main().catch((error) => {
+  process.stderr.write(`[${new Date().toISOString()}] night-crew: fatal: ${error.stack || error.message}\n`);
   process.exitCode = 1;
 });

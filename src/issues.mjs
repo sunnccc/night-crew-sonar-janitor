@@ -117,7 +117,9 @@ export async function fetchSonarIssues(projectKey, fetchImpl = fetch) {
     rule: issue.rule,
     sonarRule: issue.rule,
     severity: issue.severity,
-    safe: false,
+    // Mechanical rules the crew knows how to fix safely; the Fixer still
+    // only touches files inside the target directory.
+    safe: ["javascript:S1440", "javascript:S3504", "javascript:S2228"].includes(issue.rule),
     file: issue.component,
     line: issue.line ?? null,
     message: issue.message,

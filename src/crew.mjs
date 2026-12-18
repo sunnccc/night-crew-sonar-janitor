@@ -138,9 +138,27 @@ async function runChore(ctx, chore) {
       return summarizeChore(chore, drift.length === 0, drift.length ? `missing: ${drift.join(", ")}` : `${files.length} src files match README`);
     }
     if (chore === "dependency-check") {
-      const run = spawnSync("npm", ["outdated", "--json"], { cwd: ctx.repoRoot, encoding: "utf8", timeout: 60000 });
-      const outdated = run.stdout ? Object.keys(JSON.parse(run.stdout || "{}")) : [];
-      return summarizeChore(chore, true, outdated.length ? `outdated: ${outdated.join(", ")}` : "all dependencies current");
+      // Registry lookup instead of spawning `npm` through PATH: Sonar
+      // rule javascript:S4036 flags PATH-resolved executables, and a
+      // plain HTTPS read needs no shell at all.
+      const manifest = JSON.parse(readFileSync(join(ctx.repoRoot, "package.json"), "utf8"));
+      const names = Object.keys(manifest.dependencies || {});
+      const notes = [];
+      let current = true;
+      for (const name of names) {
+        const installed = JSON.parse(
+          readFileSync(join(ctx.repoRoot, "node_modules", name, "package.json"), "utf8"),
+        ).version;
+        const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/latest`, {
+          headers: { accept: "application/json" },
+          signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) throw new Error(`npm registry returned ${response.status} for ${name}`);
+        const latest = (await response.json()).version;
+        if (latest !== installed) current = false;
+        notes.push(`${name} installed ${installed}, latest ${latest}`);
+      }
+      return summarizeChore(chore, current, notes.join("; ") || "no dependencies declared");
     }
     if (chore === "link-check") {
       const readme = readFileSync(join(ctx.repoRoot, "README.md"), "utf8");
@@ -205,7 +223,7 @@ async function verify(ctx, chore = "sonar-issues") {
 function writeMorningReport(ctx, facts) {
   mkdirSync(dirname(ctx.reportFile), { recursive: true });
   const lines = [
-    `# Morning report — ${new Date().toISOString().slice(0, 10)}`,
+    `# Morning report — ${new Date().toLocaleDateString("en-CA")}`,
     "",
     `Night crew cycle ${facts.cycle} (${facts.chore}) finished at ${new Date().toISOString()}.`,
     "",

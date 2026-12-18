@@ -36,7 +36,8 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const stamp = new Date().toISOString().slice(0, 10);
+  // Local calendar date for file names; log lines themselves stay UTC ISO.
+  const stamp = new Date().toLocaleDateString("en-CA");
   const runsDir = join(repoRoot, "runs");
   const crew = createCrew({
     repoRoot,

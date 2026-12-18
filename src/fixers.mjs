@@ -17,7 +17,14 @@ export function fixLooseEquality(code) {
 }
 
 export function fixVarDeclaration(code) {
-  return code.replace(/^(\s*)var\s+/gm, "$1let ");
+  return code
+    .split("\n")
+    .map((line) => {
+      const trimmed = line.trimStart();
+      if (!trimmed.startsWith("var ")) return line;
+      return `${line.slice(0, line.length - trimmed.length)}let ${trimmed.slice(4)}`;
+    })
+    .join("\n");
 }
 
 export function fixConsoleOutput(code) {

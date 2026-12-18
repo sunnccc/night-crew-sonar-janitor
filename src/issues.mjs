@@ -26,7 +26,7 @@ const RULES = [
     sonarRule: "javascript:S3504",
     severity: "MINOR",
     safe: true,
-    pattern: /^\s*var\s+/,
+    test: (line) => line.trimStart().startsWith("var "),
     message: "Use let/const instead of var.",
   },
   {
@@ -34,7 +34,7 @@ const RULES = [
     sonarRule: "javascript:S2486",
     severity: "MAJOR",
     safe: false,
-    pattern: /catch\s*(\([^)]*\))?\s*\{\s*\}/,
+    test: (line) => line.includes("catch") && line.replace(/\s/g, "").includes("{}"),
     message: "Empty catch block swallows errors; needs a human decision.",
   },
   {
@@ -60,7 +60,7 @@ export function scanSource(code, file) {
   const lines = code.split("\n");
   lines.forEach((line, index) => {
     for (const rule of RULES) {
-      if (rule.pattern.test(line)) {
+      if (rule.test ? rule.test(line) : rule.pattern.test(line)) {
         issues.push({
           key: `${file}:${index + 1}:${rule.id}`,
           rule: rule.id,

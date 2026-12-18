@@ -6,6 +6,11 @@ verify with tests and the SonarQube quality gate, and leave a
 morning report. Built for the WeMakeDevs Night Shift hackathon
 (Dec 17–23, 2026): **built with Tirion, run on Omega.**
 
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=sunnccc_night-crew-sonar-janitor&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=sunnccc_night-crew-sonar-janitor)
+
+SonarQube Cloud project (main branch):
+https://sonarcloud.io/project/overview?id=sunnccc_night-crew-sonar-janitor
+
 ## How it works
 
 Four roles hand work to each other in one Omega workflow

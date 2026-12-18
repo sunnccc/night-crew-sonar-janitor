@@ -18,4 +18,15 @@ and the others are listed. This file is that list, kept honestly.
 
 ## Tirion sessions
 
-(appended as they run)
+- 2026-12-18: Tirion 0.5.0.983 + free local Ollama model
+  qwen2.5-coder:1.5b configured. First headless session
+  (sess_a80bc984e1e3476b) was cancelled after ~100s with no tool
+  calls: the 1.5B model on this small VM is too slow for Tirion's
+  full prompt. Recorded honestly; retrying with reasoning off and
+  smaller tasks, and the Fixer's deterministic fallback stays
+  labelled until a Tirion edit actually lands.
+- 2026-12-18: SonarQube Cloud connected (free, public project
+  sunnccc_night-crew-sonar-janitor, automatic analysis). First
+  analysis: 748 lines, security A / reliability A (2 open) /
+  maintainability A, quality gate not yet computed. The two
+  reliability issues (S8786 regex backtracking) were fixed next.

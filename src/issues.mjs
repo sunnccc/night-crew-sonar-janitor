@@ -42,7 +42,7 @@ const RULES = [
     sonarRule: "javascript:S2228",
     severity: "MINOR",
     safe: true,
-    pattern: /\bconsole\.(log|debug)\s*\(/,
+    pattern: /console\.(log|debug)\(/,
     message: "Remove leftover console output from production code.",
   },
   {

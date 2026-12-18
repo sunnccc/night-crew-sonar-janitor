@@ -23,7 +23,7 @@ export function fixVarDeclaration(code) {
 export function fixConsoleOutput(code) {
   return code
     .split("\n")
-    .filter((line) => !/^\s*console\.(log|debug)\s*\(.*\);\s*$/.test(line))
+    .filter((line) => !/^\s*console\.(log|debug)\(/.test(line))
     .join("\n");
 }
 

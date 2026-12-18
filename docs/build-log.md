@@ -30,3 +30,11 @@ and the others are listed. This file is that list, kept honestly.
   analysis: 748 lines, security A / reliability A (2 open) /
   maintainability A, quality gate not yet computed. The two
   reliability issues (S8786 regex backtracking) were fixed next.
+- 2026-12-18: Tirion build session sess_f39246e9f8af4885
+  (qwen-coder-small, local Ollama, $0.00, 10,106 input tokens)
+  completed in 5m43s but made no tool calls: the 1.5B model printed
+  a write_file JSON block as text instead of calling the tool, and
+  its draft logic was inverted, so nothing was applied. Next retry
+  uses a larger free local model (qwen2.5-coder:3b) with explicit
+  tool-use instructions. The deterministic fallback remains the
+  labelled route until a Tirion edit actually lands and passes tests.

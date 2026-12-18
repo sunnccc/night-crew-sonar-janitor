@@ -129,3 +129,11 @@ test("crew runs a full Omega cycle on a temp target and writes a report", async 
   assert.equal(second.result.status, "succeeded");
   assert.equal(second.facts.scout.total, 0);
 });
+
+test("chores: docs drift and summary lines", async () => {
+  const { docsDrift, summarizeChore } = await import("../src/chores.mjs");
+  assert.deepEqual(docsDrift("see src/crew.mjs and src/ghost.mjs", ["src/crew.mjs"]), ["src/ghost.mjs"]);
+  assert.deepEqual(docsDrift("no paths here", []), []);
+  assert.equal(summarizeChore("docs-drift", true, "3 files"), "chore docs-drift: ok (3 files)");
+  assert.equal(summarizeChore("link-check", false, "down"), "chore link-check: attention (down)");
+});

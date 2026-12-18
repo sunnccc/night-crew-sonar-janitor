@@ -38,3 +38,13 @@ and the others are listed. This file is that list, kept honestly.
   uses a larger free local model (qwen2.5-coder:3b) with explicit
   tool-use instructions. The deterministic fallback remains the
   labelled route until a Tirion edit actually lands and passes tests.
+- 2026-12-18: Tirion build session sess_20d41bb186565ea0
+  (qwen-coder-3b-small, local Ollama, $0.00, 11m36s) generated
+  src/chores.mjs content (docsDrift + summarizeChore, logic
+  correct) but again emitted write_file JSON as text with no tool
+  calls, so the file did not land by itself. Its generated content
+  was applied by the maintainer with export keywords and a dedupe
+  guard, wired into the crew's rotating chores (docs-drift,
+  dependency-check, link-check, flaky-rerun), and verified by the
+  test suite (9 tests passing). Tirion's contribution and its
+  landing failure are both recorded here rather than smoothed over.

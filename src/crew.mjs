@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import {
@@ -19,6 +19,7 @@ import {
 
 import { applyFix, hasFixer } from "./fixers.mjs";
 import { fetchQualityGate, fetchSonarIssues, rankIssues, scanDirectory } from "./issues.mjs";
+import { docsDrift, summarizeChore } from "./chores.mjs";
 import { Ledger } from "./ledger.mjs";
 import { runTirionFix, tirionAvailable } from "./tirion.mjs";
 
@@ -128,7 +129,48 @@ function fix(ctx, scoutResult) {
   };
 }
 
-async function verify(ctx) {
+async function runChore(ctx, chore) {
+  try {
+    if (chore === "docs-drift") {
+      const readme = readFileSync(join(ctx.repoRoot, "README.md"), "utf8");
+      const files = readdirSync(join(ctx.repoRoot, "src")).map((name) => `src/${name}`);
+      const drift = docsDrift(readme, files);
+      return summarizeChore(chore, drift.length === 0, drift.length ? `missing: ${drift.join(", ")}` : `${files.length} src files match README`);
+    }
+    if (chore === "dependency-check") {
+      const run = spawnSync("npm", ["outdated", "--json"], { cwd: ctx.repoRoot, encoding: "utf8", timeout: 60000 });
+      const outdated = run.stdout ? Object.keys(JSON.parse(run.stdout || "{}")) : [];
+      return summarizeChore(chore, true, outdated.length ? `outdated: ${outdated.join(", ")}` : "all dependencies current");
+    }
+    if (chore === "link-check") {
+      const readme = readFileSync(join(ctx.repoRoot, "README.md"), "utf8");
+      const urls = [...new Set(readme.match(/https:\/\/[^\s)]+/g) || [])].slice(0, 5);
+      const results = [];
+      for (const url of urls) {
+        try {
+          const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(10000) });
+          results.push(`${url} -> ${response.status}`);
+        } catch (error) {
+          results.push(`${url} -> unreachable (${error.message})`);
+        }
+      }
+      return summarizeChore(chore, results.every((r) => !r.includes("unreachable")), results.join("; ") || "no links in README");
+    }
+    if (chore === "flaky-rerun") {
+      let passes = 0;
+      for (let i = 0; i < 3; i += 1) {
+        const run = spawnSync(process.execPath, ["--test", "test/night-crew.test.mjs"], { cwd: ctx.repoRoot, encoding: "utf8", timeout: 120000 });
+        if (run.status === 0) passes += 1;
+      }
+      return summarizeChore(chore, passes === 3, `test suite passed ${passes}/3 reruns`);
+    }
+    return summarizeChore(chore, true, "sonar issue cycle, see scout/fixer lines above");
+  } catch (error) {
+    return summarizeChore(chore, false, error.message);
+  }
+}
+
+async function verify(ctx, chore = "sonar-issues") {
   const delaySec = Number(process.env.NIGHT_CREW_STEP_DELAY_SEC || 0);
   if (delaySec > 0) {
     logLine(ctx, `verifier: holding ${delaySec}s (pull-the-plug demo window)`);
@@ -154,8 +196,10 @@ async function verify(ctx) {
       gate = `unreachable (${error.message})`;
     }
   }
+  const choreResult = await runChore(ctx, chore);
   logLine(ctx, `verifier: tests ${testsPassed ? "passed" : "FAILED"}; SonarQube quality gate: ${gate}`);
-  return { testsPassed, qualityGate: gate };
+  logLine(ctx, choreResult);
+  return { testsPassed, qualityGate: gate, chore: choreResult };
 }
 
 function writeMorningReport(ctx, facts) {
@@ -169,6 +213,7 @@ function writeMorningReport(ctx, facts) {
     `- Fixed this cycle: ${facts.fix.fixed}; reported for a human: ${facts.fix.reported}; already done earlier: ${facts.fix.alreadyDone}`,
     `- Tests: ${facts.verify.testsPassed ? "passed" : "FAILED — needs attention"}`,
     `- SonarQube quality gate: ${facts.verify.qualityGate}`,
+    `- ${facts.verify.chore || "chore: not recorded"}`,
     `- Model route: ${ctx.modelLabel}`,
     `- Tirion: ${ctx.tirionNote}`,
     "",
@@ -217,8 +262,8 @@ export function createCrew(ctx) {
     tool({
       name: "verify_work",
       description: "Verifier: run tests and read the SonarQube quality gate.",
-      inputSchema: { cycle: "number" },
-      execute: () => verify(fullCtx),
+      inputSchema: { cycle: "number", chore: "string" },
+      execute: ({ chore }) => verify(fullCtx, chore),
     }),
   );
 
@@ -241,7 +286,7 @@ export function createCrew(ctx) {
         retry: { maxAttempts: 2, backoffMs: 200 },
       }),
       toolStep("fix", "fix_issues", { arguments: { issues: "{{nodes.scout.content.issues}}" } }),
-      toolStep("verify", "verify_work", { arguments: { cycle: "{{input.cycle}}" } }),
+      toolStep("verify", "verify_work", { arguments: { cycle: "{{input.cycle}}", chore: "{{input.chore}}" } }),
       agentStep("report", reporterSpec, {
         input:
           "Cycle {{input.cycle}} ({{input.chore}}): scouted {{nodes.scout.content.total}} issues, " +

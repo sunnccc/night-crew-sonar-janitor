@@ -16,7 +16,7 @@ import { createCrew } from "./crew.mjs";
  */
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const CHORES = ["sonar-issues", "sonar-issues", "verify-and-report", "sonar-issues"];
+const CHORES = ["sonar-issues", "docs-drift", "dependency-check", "link-check", "flaky-rerun", "sonar-issues"];
 
 export function parseArgs(argv) {
   const args = { mode: "demo", hours: 6.5, cycles: null, intervalSec: null, useTirion: true };

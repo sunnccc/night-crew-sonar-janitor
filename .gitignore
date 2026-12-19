@@ -7,3 +7,12 @@ runs/*.json
 runs/*.jsonl
 runs/morning-report-*.md
 coverage/
+# Committed night-run evidence (2026-12-19 shift + the died attempts before it)
+!runs/night-2026-12-19.log
+!runs/morning-report-2026-12-19.md
+!runs/ledger.jsonl
+!runs/state.json
+!runs/attempts-2026-12-18-died/*.log
+!runs/attempts-2026-12-18-died/*.md
+!runs/attempts-2026-12-18-died/*.json
+!runs/attempts-2026-12-18-died/*.jsonl

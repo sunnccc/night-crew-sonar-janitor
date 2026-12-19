@@ -1,0 +1,7 @@
+{"key":"fix:pricing.mjs:6:loose-equality","at":"2026-12-18T06:49:33.461Z","rule":"loose-equality","route":"deterministic","changed":true}
+{"key":"fix:pricing.mjs:8:loose-equality","at":"2026-12-18T06:49:33.625Z","rule":"loose-equality","route":"deterministic","changed":false}
+{"key":"fix:pricing.mjs:11:console-output","at":"2026-12-18T06:49:33.763Z","rule":"console-output","route":"deterministic","changed":true}
+{"key":"fix:pricing.mjs:16:var-declaration","at":"2026-12-18T06:49:33.894Z","rule":"var-declaration","route":"deterministic","changed":true}
+{"key":"fix:pricing.mjs:5:var-declaration","at":"2026-12-18T06:49:34.030Z","rule":"var-declaration","route":"deterministic","changed":false}
+{"key":"report:pricing.mjs:23:empty-catch","at":"2026-12-18T06:49:34.030Z","rule":"empty-catch"}
+{"key":"report:pricing.mjs:27:todo-debt","at":"2026-12-18T06:49:34.030Z","rule":"todo-debt"}

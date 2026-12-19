@@ -1,0 +1,5 @@
+[2026-12-18T05:05:57.417Z] night-crew: mode=night cycles=26 intervalSec=900 plannedSleepHours=6.25
+[2026-12-18T05:05:57.420Z] crew: cycle 1 (sonar-issues) starting; model=ollama:qwen2.5-coder:1.5b (free local model); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T05:05:57.434Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T05:05:58.538Z] scout: 7 issues (7 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-18T05:05:58.540Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)

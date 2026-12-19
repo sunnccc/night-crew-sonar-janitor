@@ -1,0 +1,433 @@
+[2026-12-18T18:57:42.291Z] night-crew: mode=night cycles=26 intervalSec=900 plannedSleepHours=6.25
+[2026-12-18T18:57:42.295Z] crew: cycle 1 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T18:57:42.311Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T18:57:42.971Z] scout: 8 issues (7 local-scan, 1 sonarqube-cloud); SonarQube Cloud returned 1 open issues
+[2026-12-18T18:57:42.973Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T18:57:43.714Z] fixer: fixed pricing.mjs:6:loose-equality via deterministic (tirion unavailable (tirion exited 1: error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there   next: run `chmod go-w /home/hatch`); labelled fallback safe-fixer)
+[2026-12-18T18:57:44.216Z] fixer: no-change pricing.mjs:8:loose-equality via deterministic (tirion unavailable (tirion exited 1: error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there   next: run `chmod go-w /home/hatch`); labelled fallback safe-fixer)
+[2026-12-18T18:57:44.716Z] fixer: fixed pricing.mjs:11:console-output via deterministic (tirion unavailable (tirion exited 1: error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there   next: run `chmod go-w /home/hatch`); labelled fallback safe-fixer)
+[2026-12-18T18:57:45.251Z] fixer: fixed pricing.mjs:16:var-declaration via deterministic (tirion unavailable (tirion exited 1: error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there   next: run `chmod go-w /home/hatch`); labelled fallback safe-fixer)
+[2026-12-18T18:57:45.673Z] fixer: no-change pricing.mjs:5:var-declaration via deterministic (tirion unavailable (tirion exited 1: error: other accounts can rename or replace ~/.tirion/workspaces because they can write to ~, so Tirion does not keep its files there   next: run `chmod go-w /home/hatch`); labelled fallback safe-fixer)
+[2026-12-18T18:57:45.674Z] fixer: report-only pricing.mjs:23:empty-catch (empty-catch) needs a human decision
+[2026-12-18T18:57:45.674Z] fixer: report-only AaKHixg0GobwtNKbut1f (javascript:S4036) needs a human decision
+[2026-12-18T18:57:45.674Z] fixer: report-only pricing.mjs:27:todo-debt (todo-debt) needs a human decision
+[2026-12-18T18:57:45.675Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T18:57:52.089Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-18T18:57:52.089Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-18T18:57:52.092Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T18:57:52.143Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T18:57:52.145Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T18:57:52.146Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T18:57:52.147Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T18:57:52.147Z] crew: cycle 1 succeeded; reporter said: Echo: Cycle 1 (sonar-issues): scouted 8 issues, fixed 3, reported 3 for a human, tests passed: true, quality gate: OK.
+[2026-12-18T18:57:52.147Z] night-crew: sleeping 900s before cycle 2 (unattended)
+[2026-12-18T19:12:52.303Z] crew: cycle 2 (docs-drift) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T19:12:52.336Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T19:12:52.966Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-18T19:12:52.968Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T19:12:52.972Z] fixer: report-only pricing.mjs:22:empty-catch (empty-catch) needs a human decision
+[2026-12-18T19:12:52.972Z] fixer: report-only pricing.mjs:26:todo-debt (todo-debt) needs a human decision
+[2026-12-18T19:12:52.973Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T19:13:01.521Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-18T19:13:01.522Z] chore docs-drift: ok (7 src files match README)
+[2026-12-18T19:13:01.524Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T19:13:01.529Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T19:13:01.531Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T19:13:01.533Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T19:13:01.533Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T19:13:01.534Z] crew: cycle 2 succeeded; reporter said: Echo: Cycle 2 (docs-drift): scouted 2 issues, fixed 0, reported 2 for a human, tests passed: true, quality gate: OK.
+[2026-12-18T19:13:01.534Z] night-crew: sleeping 900s before cycle 3 (unattended)
+[2026-12-18T19:28:01.663Z] crew: cycle 3 (dependency-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T19:28:01.697Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T19:33:02.554Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T19:33:02.589Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T19:33:02.591Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T19:33:02.591Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T19:33:02.592Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T19:38:13.135Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T19:38:13.141Z] chore dependency-check: ok (@future-agi/omega-core installed 1.5.0, latest 1.5.0)
+[2026-12-18T19:38:13.143Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T19:38:13.150Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T19:38:13.151Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T19:38:13.151Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T19:38:13.155Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T19:38:13.161Z] crew: cycle 3 succeeded; reporter said: Echo: Cycle 3 (dependency-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T19:38:13.161Z] night-crew: sleeping 900s before cycle 4 (unattended)
+[2026-12-18T19:53:13.274Z] crew: cycle 4 (link-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T19:53:13.309Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T19:58:14.481Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T19:58:14.496Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T19:58:14.499Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T19:58:14.499Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T19:58:14.500Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T20:03:52.892Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T20:03:52.915Z] chore link-check: attention (https://sonarcloud.io/api/project_badges/measure?project=sunnccc_night-crew-sonar-janitor&metric=alert_status -> unreachable (The operation was aborted due to timeout); https://sonarcloud.io/summary/new_code?id=sunnccc_night-crew-sonar-janitor -> unreachable (The operation was aborted due to timeout); https://sonarcloud.io/project/overview?id=sunnccc_night-crew-sonar-janitor -> unreachable (The operation was aborted due to timeout))
+[2026-12-18T20:03:52.927Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T20:03:52.943Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T20:03:52.944Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T20:03:52.945Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T20:03:52.952Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T20:03:52.955Z] crew: cycle 4 succeeded; reporter said: Echo: Cycle 4 (link-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T20:03:52.955Z] night-crew: sleeping 900s before cycle 5 (unattended)
+[2026-12-18T20:09:09.393Z] night-crew: mode=night cycles=26 intervalSec=900 plannedSleepHours=6.25
+[2026-12-18T20:09:09.395Z] night-crew: resuming night run at cycle 5 from saved state
+[2026-12-18T20:09:09.395Z] crew: cycle 5 (flaky-rerun) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T20:09:09.410Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T20:09:10.161Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-18T20:09:10.163Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T20:09:10.164Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T20:09:10.164Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T20:09:10.165Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T20:09:27.447Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-18T20:09:27.448Z] chore flaky-rerun: ok (test suite passed 3/3 reruns)
+[2026-12-18T20:09:27.450Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T20:09:27.503Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T20:09:27.504Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T20:09:27.505Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T20:09:27.508Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T20:09:27.510Z] crew: cycle 5 succeeded; reporter said: Echo: Cycle 5 (flaky-rerun): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-18T20:09:27.510Z] night-crew: sleeping 900s before cycle 6 (unattended)
+[2026-12-18T20:24:27.637Z] crew: cycle 6 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T20:24:27.667Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T20:24:28.330Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-18T20:24:28.332Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T20:24:28.333Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T20:24:28.333Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T20:24:28.338Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T20:24:36.543Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-18T20:24:36.561Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-18T20:24:36.569Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T20:24:36.576Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T20:24:36.577Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T20:24:36.577Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T20:24:36.581Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T20:24:36.581Z] crew: cycle 6 succeeded; reporter said: Echo: Cycle 6 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-18T20:24:36.581Z] night-crew: sleeping 900s before cycle 7 (unattended)
+[2026-12-18T20:39:36.700Z] crew: cycle 7 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T20:39:36.738Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T20:44:37.580Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T20:44:37.604Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T20:44:37.605Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T20:44:37.605Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T20:44:37.606Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T20:49:47.638Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T20:49:47.669Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-18T20:49:47.678Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T20:49:47.707Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T20:49:47.708Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T20:49:47.709Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T20:49:47.715Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T20:49:47.721Z] crew: cycle 7 succeeded; reporter said: Echo: Cycle 7 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T20:49:47.721Z] night-crew: sleeping 900s before cycle 8 (unattended)
+[2026-12-18T21:04:47.835Z] crew: cycle 8 (docs-drift) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T21:04:47.880Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T21:09:48.774Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T21:09:48.809Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T21:09:48.820Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T21:09:48.821Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T21:09:48.822Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T21:14:59.966Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T21:15:00.032Z] chore docs-drift: ok (7 src files match README)
+[2026-12-18T21:15:00.040Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T21:15:00.159Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T21:15:00.161Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T21:15:00.162Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T21:15:00.171Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T21:15:00.234Z] crew: cycle 8 succeeded; reporter said: Echo: Cycle 8 (docs-drift): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T21:15:00.235Z] night-crew: sleeping 900s before cycle 9 (unattended)
+[2026-12-18T21:30:00.353Z] crew: cycle 9 (dependency-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T21:30:00.395Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T21:35:01.284Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T21:35:01.305Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T21:35:01.314Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T21:35:01.314Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T21:35:01.315Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T21:40:11.243Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T21:40:11.247Z] chore dependency-check: ok (@future-agi/omega-core installed 1.5.0, latest 1.5.0)
+[2026-12-18T21:40:11.261Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T21:40:11.270Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T21:40:11.271Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T21:40:11.272Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T21:40:11.278Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T21:40:11.281Z] crew: cycle 9 succeeded; reporter said: Echo: Cycle 9 (dependency-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T21:40:11.281Z] night-crew: sleeping 900s before cycle 10 (unattended)
+[2026-12-18T21:55:11.415Z] crew: cycle 10 (link-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T21:55:11.461Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T21:57:50.195Z] night-crew: mode=night cycles=17 intervalSec=900 plannedSleepHours=4.00
+[2026-12-18T21:57:50.197Z] night-crew: resuming night run at cycle 10 from saved state
+[2026-12-18T21:57:50.197Z] crew: cycle 10 (link-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T21:57:50.198Z] crew: resuming cycle 10 from saved Omega checkpoint (pull-the-plug recovery)
+[2026-12-18T21:57:50.919Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-18T21:57:50.923Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T21:57:50.924Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T21:57:50.924Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T21:57:50.925Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T21:57:57.602Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-18T21:57:57.602Z] chore link-check: ok (https://sonarcloud.io/api/project_badges/measure?project=sunnccc_night-crew-sonar-janitor&metric=alert_status -> 405; https://sonarcloud.io/summary/new_code?id=sunnccc_night-crew-sonar-janitor -> 200; https://sonarcloud.io/project/overview?id=sunnccc_night-crew-sonar-janitor -> 200)
+[2026-12-18T21:57:57.605Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T21:57:57.658Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T21:57:57.661Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T21:57:57.662Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T21:57:57.663Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T21:57:57.663Z] crew: cycle 10 succeeded; reporter said: Echo: Cycle 10 (link-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-18T21:57:57.663Z] night-crew: sleeping 900s before cycle 11 (unattended)
+[2026-12-18T22:12:57.763Z] crew: cycle 11 (flaky-rerun) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T22:12:57.785Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T22:12:58.561Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-18T22:12:58.562Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T22:12:58.563Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T22:12:58.563Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T22:12:58.564Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T22:13:17.648Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-18T22:13:17.655Z] chore flaky-rerun: ok (test suite passed 3/3 reruns)
+[2026-12-18T22:13:17.657Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T22:13:17.665Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T22:13:17.666Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T22:13:17.666Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T22:13:17.667Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T22:13:17.667Z] crew: cycle 11 succeeded; reporter said: Echo: Cycle 11 (flaky-rerun): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-18T22:13:17.667Z] night-crew: sleeping 900s before cycle 12 (unattended)
+[2026-12-18T22:28:17.756Z] crew: cycle 12 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T22:28:17.770Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T22:33:18.614Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T22:33:18.616Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T22:33:18.617Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T22:33:18.617Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T22:33:18.618Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T22:38:27.074Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T22:38:27.086Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-18T22:38:27.095Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T22:38:27.101Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T22:38:27.102Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T22:38:27.103Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T22:38:27.105Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T22:38:27.110Z] crew: cycle 12 succeeded; reporter said: Echo: Cycle 12 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T22:38:27.110Z] night-crew: sleeping 900s before cycle 13 (unattended)
+[2026-12-18T22:53:27.176Z] crew: cycle 13 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T22:53:27.201Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T22:58:28.038Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T22:58:28.064Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T22:58:28.074Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T22:58:28.074Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T22:58:28.075Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T23:03:36.338Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T23:03:36.351Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-18T23:03:36.353Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T23:03:36.391Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T23:03:36.392Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T23:03:36.393Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T23:03:36.403Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T23:03:36.411Z] crew: cycle 13 succeeded; reporter said: Echo: Cycle 13 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T23:03:36.412Z] night-crew: sleeping 900s before cycle 14 (unattended)
+[2026-12-18T23:18:36.537Z] crew: cycle 14 (docs-drift) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T23:18:36.595Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T23:23:37.428Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T23:23:37.440Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T23:23:37.441Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T23:23:37.441Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T23:23:37.442Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T23:28:46.426Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T23:28:46.432Z] chore docs-drift: ok (7 src files match README)
+[2026-12-18T23:28:46.441Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T23:28:46.453Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T23:28:46.454Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T23:28:46.455Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T23:28:46.455Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T23:28:46.458Z] crew: cycle 14 succeeded; reporter said: Echo: Cycle 14 (docs-drift): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T23:28:46.458Z] night-crew: sleeping 900s before cycle 15 (unattended)
+[2026-12-18T23:43:46.558Z] crew: cycle 15 (dependency-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-18T23:43:46.588Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-18T23:48:47.394Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-18T23:48:47.395Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-18T23:48:47.396Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-18T23:48:47.396Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-18T23:48:47.397Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-18T23:53:57.434Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-18T23:53:57.444Z] chore dependency-check: ok (@future-agi/omega-core installed 1.5.0, latest 1.5.0)
+[2026-12-18T23:53:57.447Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-18T23:53:57.457Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-18T23:53:57.458Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-18T23:53:57.459Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-18T23:53:57.463Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-18T23:53:57.463Z] crew: cycle 15 succeeded; reporter said: Echo: Cycle 15 (dependency-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-18T23:53:57.463Z] night-crew: sleeping 900s before cycle 16 (unattended)
+[2026-12-19T00:08:57.590Z] crew: cycle 16 (link-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T00:08:57.658Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T00:13:58.522Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-19T00:13:58.552Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T00:13:58.560Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T00:13:58.560Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T00:13:58.561Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T00:19:37.664Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-19T00:19:37.676Z] chore link-check: attention (https://sonarcloud.io/api/project_badges/measure?project=sunnccc_night-crew-sonar-janitor&metric=alert_status -> unreachable (The operation was aborted due to timeout); https://sonarcloud.io/summary/new_code?id=sunnccc_night-crew-sonar-janitor -> unreachable (The operation was aborted due to timeout); https://sonarcloud.io/project/overview?id=sunnccc_night-crew-sonar-janitor -> unreachable (The operation was aborted due to timeout))
+[2026-12-19T00:19:37.680Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T00:19:37.698Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T00:19:37.704Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T00:19:37.704Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T00:19:37.708Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T00:19:37.711Z] crew: cycle 16 succeeded; reporter said: Echo: Cycle 16 (link-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-19T00:19:37.711Z] night-crew: sleeping 900s before cycle 17 (unattended)
+[2026-12-19T00:22:14.505Z] night-crew: mode=night cycles=10 intervalSec=900 plannedSleepHours=2.25
+[2026-12-19T00:22:14.507Z] night-crew: resuming night run at cycle 17 from saved state
+[2026-12-19T00:22:14.508Z] crew: cycle 17 (flaky-rerun) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T00:22:14.522Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T00:22:15.653Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T00:22:15.655Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T00:22:15.657Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T00:22:15.657Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T00:22:15.659Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T00:22:27.274Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T00:22:27.275Z] chore flaky-rerun: ok (test suite passed 3/3 reruns)
+[2026-12-19T00:22:27.277Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T00:22:27.329Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T00:22:27.331Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T00:22:27.331Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T00:22:27.333Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T00:22:27.333Z] crew: cycle 17 succeeded; reporter said: Echo: Cycle 17 (flaky-rerun): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T00:22:27.333Z] night-crew: sleeping 900s before cycle 18 (unattended)
+[2026-12-19T00:37:27.483Z] crew: cycle 18 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T00:37:27.515Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T00:37:28.205Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T00:37:28.206Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T00:37:28.207Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T00:37:28.207Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T00:37:28.208Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T00:37:36.290Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T00:37:36.311Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-19T00:37:36.318Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T00:37:36.332Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T00:37:36.333Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T00:37:36.335Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T00:37:36.338Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T00:37:36.338Z] crew: cycle 18 succeeded; reporter said: Echo: Cycle 18 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T00:37:36.338Z] night-crew: sleeping 900s before cycle 19 (unattended)
+[2026-12-19T00:52:36.464Z] crew: cycle 19 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T00:52:36.495Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T00:57:37.374Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud unreachable (fetch failed), local scan only
+[2026-12-19T00:57:37.408Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T00:57:37.409Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T00:57:37.409Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T00:57:37.413Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T01:02:46.609Z] verifier: tests passed; SonarQube quality gate: unreachable (fetch failed)
+[2026-12-19T01:02:46.623Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-19T01:02:46.635Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T01:02:46.647Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T01:02:46.648Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T01:02:46.649Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T01:02:46.656Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T01:02:46.663Z] crew: cycle 19 succeeded; reporter said: Echo: Cycle 19 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: unreachable (fetch failed).
+[2026-12-19T01:02:46.663Z] night-crew: sleeping 900s before cycle 20 (unattended)
+[2026-12-19T01:17:46.793Z] crew: cycle 20 (docs-drift) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T01:17:46.850Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T01:20:33.265Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T01:20:33.282Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T01:20:33.283Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T01:20:33.283Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T01:20:33.284Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T01:20:42.352Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T01:20:42.370Z] chore docs-drift: ok (7 src files match README)
+[2026-12-19T01:20:42.372Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T01:20:42.375Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T01:20:42.383Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T01:20:42.384Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T01:20:42.390Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T01:20:42.391Z] crew: cycle 20 succeeded; reporter said: Echo: Cycle 20 (docs-drift): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T01:20:42.391Z] night-crew: sleeping 900s before cycle 21 (unattended)
+[2026-12-19T01:35:42.542Z] crew: cycle 21 (dependency-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T01:35:42.577Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T01:35:43.119Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T01:35:43.120Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T01:35:43.121Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T01:35:43.121Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T01:35:43.121Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T01:35:51.571Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T01:35:51.578Z] chore dependency-check: ok (@future-agi/omega-core installed 1.5.0, latest 1.5.0)
+[2026-12-19T01:35:51.580Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T01:35:51.587Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T01:35:51.588Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T01:35:51.589Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T01:35:51.590Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T01:35:51.592Z] crew: cycle 21 succeeded; reporter said: Echo: Cycle 21 (dependency-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T01:35:51.593Z] night-crew: sleeping 900s before cycle 22 (unattended)
+[2026-12-19T01:50:51.728Z] crew: cycle 22 (link-check) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T01:50:51.765Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T01:50:52.316Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T01:50:52.322Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T01:50:52.323Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T01:50:52.323Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T01:50:52.324Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T01:51:01.629Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T01:51:01.636Z] chore link-check: ok (https://sonarcloud.io/api/project_badges/measure?project=sunnccc_night-crew-sonar-janitor&metric=alert_status -> 405; https://sonarcloud.io/summary/new_code?id=sunnccc_night-crew-sonar-janitor -> 200; https://sonarcloud.io/project/overview?id=sunnccc_night-crew-sonar-janitor -> 200)
+[2026-12-19T01:51:01.638Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T01:51:01.643Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T01:51:01.644Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T01:51:01.645Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T01:51:01.645Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T01:51:01.648Z] crew: cycle 22 succeeded; reporter said: Echo: Cycle 22 (link-check): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T01:51:01.648Z] night-crew: sleeping 900s before cycle 23 (unattended)
+[2026-12-19T02:06:01.762Z] crew: cycle 23 (flaky-rerun) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T02:06:01.826Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T02:06:02.411Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T02:06:02.412Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T02:06:02.413Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T02:06:02.413Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T02:06:02.414Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T02:06:21.306Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T02:06:21.313Z] chore flaky-rerun: ok (test suite passed 3/3 reruns)
+[2026-12-19T02:06:21.314Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T02:06:21.319Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T02:06:21.320Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T02:06:21.320Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T02:06:21.321Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T02:06:21.324Z] crew: cycle 23 succeeded; reporter said: Echo: Cycle 23 (flaky-rerun): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T02:06:21.324Z] night-crew: sleeping 900s before cycle 24 (unattended)
+[2026-12-19T02:20:56.712Z] night-crew: mode=night cycles=3 intervalSec=900 plannedSleepHours=0.50
+[2026-12-19T02:20:56.715Z] night-crew: resuming night run at cycle 24 from saved state
+[2026-12-19T02:20:56.715Z] crew: cycle 24 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T02:20:56.731Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T02:20:57.591Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T02:20:57.592Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T02:20:57.594Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T02:20:57.594Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T02:20:57.595Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T02:21:00.676Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T02:21:00.676Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-19T02:21:00.679Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T02:21:00.736Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T02:21:00.738Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T02:21:00.739Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T02:21:00.741Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T02:21:00.741Z] crew: cycle 24 succeeded; reporter said: Echo: Cycle 24 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T02:21:00.741Z] night-crew: sleeping 900s before cycle 25 (unattended)
+[2026-12-19T02:36:00.757Z] crew: cycle 25 (sonar-issues) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T02:36:00.770Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T02:36:01.383Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T02:36:01.390Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T02:36:01.391Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T02:36:01.392Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T02:36:01.393Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T02:36:08.803Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T02:36:08.819Z] chore sonar-issues: ok (sonar issue cycle, see scout/fixer lines above)
+[2026-12-19T02:36:08.821Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T02:36:08.829Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T02:36:08.830Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T02:36:08.831Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T02:36:08.835Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T02:36:08.836Z] crew: cycle 25 succeeded; reporter said: Echo: Cycle 25 (sonar-issues): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T02:36:08.836Z] night-crew: sleeping 900s before cycle 26 (unattended)
+[2026-12-19T02:51:08.919Z] crew: cycle 26 (docs-drift) starting; model=echo (Omega built-in offline model, no key, no cost); tirion=available (tirion 0.5.0.983+a793bae22837), called headlessly per safe issue
+[2026-12-19T02:51:08.941Z] omega: checkpoint saved (phase=after_superstep, superstep=0, next=scout)
+[2026-12-19T02:51:10.003Z] scout: 2 issues (2 local-scan, 0 sonarqube-cloud); SonarQube Cloud returned 0 open issues
+[2026-12-19T02:51:10.005Z] omega: checkpoint saved (phase=after_superstep, superstep=1, next=fix)
+[2026-12-19T02:51:10.005Z] fixer: skip pricing.mjs:22:empty-catch (already in ledger, not redoing finished work)
+[2026-12-19T02:51:10.006Z] fixer: skip pricing.mjs:26:todo-debt (already in ledger, not redoing finished work)
+[2026-12-19T02:51:10.006Z] omega: checkpoint saved (phase=after_superstep, superstep=2, next=verify)
+[2026-12-19T02:51:17.713Z] verifier: tests passed; SonarQube quality gate: OK
+[2026-12-19T02:51:17.716Z] chore docs-drift: ok (7 src files match README)
+[2026-12-19T02:51:17.720Z] omega: checkpoint saved (phase=after_superstep, superstep=3, next=report)
+[2026-12-19T02:51:17.727Z] omega: checkpoint saved (phase=after_superstep, superstep=4, next=final)
+[2026-12-19T02:51:17.728Z] omega: checkpoint saved (phase=after_superstep, superstep=5, next=none)
+[2026-12-19T02:51:17.728Z] omega: checkpoint saved (phase=finished, superstep=5, next=none)
+[2026-12-19T02:51:17.730Z] reporter: morning report written to /home/hatch/workspace/wemakedevs-nightshift/night-crew/runs/morning-report-2026-12-19.md
+[2026-12-19T02:51:17.731Z] crew: cycle 26 succeeded; reporter said: Echo: Cycle 26 (docs-drift): scouted 2 issues, fixed 0, reported 0 for a human, tests passed: true, quality gate: OK.
+[2026-12-19T02:51:17.731Z] night-crew: shift complete; morning report is ready

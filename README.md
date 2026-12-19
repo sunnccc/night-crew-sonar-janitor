@@ -98,6 +98,30 @@ model too: a free local one via Ollama is the supported route.
 - `test/` — unit tests plus a full Omega cycle test
 - `docs/build-log.md` — tools disclosure and Tirion session record
 
+## Night run evidence (2026-12-19)
+
+`runs/night-2026-12-19.log` is one full unattended shift: started
+2026-12-18T18:57:42Z, `shift complete` 2026-12-19T02:51:17Z —
+7h53m across 26 cycles (15-minute intervals), every cycle's tests
+passed, final morning report in `runs/morning-report-2026-12-19.md`.
+Honest wrinkles, all visible in the log: the host VM restarted four
+times mid-shift (killing the process each time); each restart
+resumed from the saved state/checkpoint (`resuming night run at
+cycle 5/10/17/24`) without redoing finished fixes, which is the
+pull-the-plug behaviour working as designed, not a single
+uninterrupted process. Cycle 1 fixed 3 sample issues and reported 3
+for a human; Tirion was really called per safe issue but refused
+this machine's group-writable home directory, so those fixes are
+labelled `deterministic` fallback in the log. The SonarQube quality
+gate read OK in 15 cycles and `unreachable (fetch failed)` in 11
+(network drops on this VM); it is OK on the main branch now — see
+`docs/build-log.md` for the ERROR it briefly showed on 2026-12-18
+and the fix. The two earlier attempts that died on 2026-12-18 are
+kept under `runs/attempts-2026-12-18-died/`, not deleted. Before
+running the demo or another shift yourself, run
+`npm run reset-fixture` to restore the dirty sample and clear the
+committed run state.
+
 ## Tools disclosure
 
 Built with Tirion (Sonar's coding agent) and running on Omega.

@@ -48,3 +48,53 @@ and the others are listed. This file is that list, kept honestly.
   dependency-check, link-check, flaky-rerun), and verified by the
   test suite (9 tests passing). Tirion's contribution and its
   landing failure are both recorded here rather than smoothed over.
+
+## Quality gate ERROR on 2026-12-18, explained and fixed
+
+- The gate really was OK when first checked after the S8786 fixes,
+  and the reporter's `quality gate: ERROR` later that day was also
+  correct — no token or API-scope difference. Commit ee2ccad (the
+  Tirion-generated chores wiring) added `spawnSync("npm", ...)` for
+  the dependency check; Sonar rule javascript:S4036 flagged the
+  PATH-resolved executable as a vulnerability in src/crew.mjs,
+  dropping new-code security rating to B (2) and failing the gate
+  (`new_security_rating` actualValue 2, threshold 1, verified via
+  the public qualitygates API; 1 open issue).
+- Fix in commit 44560b2: dependency-check now reads the npm
+  registry over HTTPS instead of spawning `npm` through PATH.
+  After the push, automatic analysis cleared the issue and the
+  gate returned to OK (0 open issues), which the night run's
+  verifier then read directly in 15 of 26 cycles (the other 11
+  cycles hit network drops on this VM and logged
+  `unreachable (fetch failed)` rather than guessing).
+
+## Night run 2026-12-19 (the >=6h unattended evidence)
+
+- Decision: clean rerun, not resume of the 2026-12-18 attempts.
+  Resuming would have appended to a log with a ~12h death gap;
+  instead the died attempts were backed up untouched to
+  runs/attempts-2026-12-18-died/, the fixture was reset, and a
+  fresh 26-cycle shift started 2026-12-18T18:57:42Z
+  (2026-12-19 07:57 NZDT) with
+  `SONAR_PROJECT_KEY=sunnccc_night-crew-sonar-janitor node src/main.mjs --mode night --hours 6.5`.
+- The host VM restarted four times during the shift (uptime reset
+  each time; process SIGTERM at cycles 5, 10, 17 and 24
+  boundaries). Each time the shift was resumed in-session from
+  saved state / Omega checkpoint within minutes, ledger preventing
+  rework. First resume reused `--hours 6.5`, which the program
+  interprets as 26 more cycles from the resume point; after the
+  second restart that would never converge, so later resumes used
+  `--cycles <remaining to 26> --interval-sec 900`. All of this is
+  visible in runs/night-2026-12-19.log; no timestamps were edited.
+- Result: `shift complete` 2026-12-19T02:51:17Z (15:51 NZDT),
+  span 7h53m, 26/26 cycles succeeded, tests passed every cycle,
+  morning report runs/morning-report-2026-12-19.md. Cycle 1:
+  scouted 8 (7 local-scan + 1 SonarQube Cloud), fixed 3, reported
+  3 for a human (empty catch, TODO debt, and the then-open S4036).
+  Tirion 0.5.0.983 was called headlessly per safe issue and
+  refused this VM's group-writable home directory
+  (`other accounts can rename or replace ~/.tirion/workspaces`);
+  changing home permissions was not safe on this shared VM, so
+  the deterministic fallback ran and is labelled as such.
+  Reporter model: Omega echo (free, offline), labelled in log.
+- Test suite after the shift: 9/9 passing.

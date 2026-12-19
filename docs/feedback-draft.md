@@ -10,6 +10,12 @@
   cancelled. The prompt/context Tirion sends is large for small
   local models; a "small model" mode (trimmed system prompt, fewer
   tools) would make the free route real for hackathon hardware.
+- What broke (2): on a shared VM whose home directory is
+  group-writable, Tirion refuses to run at all ("other accounts
+  can rename or replace ~/.tirion/workspaces") and the suggested
+  fix (chmod go-w ~) is not safe to apply there. A configurable
+  workspace/state directory (env var or flag) would let headless
+  orchestrators run Tirion in locked-down environments.
 - Missing: a documented way to cap context/tool set per headless
   run, and a machine-readable result (files changed, diff) from
   `--prompt` so an orchestrator can verify the edit landed.

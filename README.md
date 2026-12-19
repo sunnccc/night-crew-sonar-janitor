@@ -4,7 +4,8 @@ A small team of AI agents that takes the night shift on tech debt:
 they read SonarQube issues, hand the safe ones to Tirion to fix,
 verify with tests and the SonarQube quality gate, and leave a
 morning report. Built for the WeMakeDevs Night Shift hackathon
-(Dec 17–23, 2026): **built with Tirion, run on Omega.**
+(Dec 17–23, 2026): **Tirion in the loop, run on Omega**
+(Tirion sessions and their honest outcomes: `docs/build-log.md`).
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=sunnccc_night-crew-sonar-janitor&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=sunnccc_night-crew-sonar-janitor)
 
@@ -92,6 +93,7 @@ model too: a free local one via Ollama is the supported route.
 
 - `src/` — Omega workflow (`crew.mjs`), Scout (`issues.mjs`),
   safe-fixers (`fixers.mjs`), Tirion bridge (`tirion.mjs`),
+  rotating chores (`chores.mjs`, generated in a Tirion session),
   ledger (`ledger.mjs`), entry point (`main.mjs`)
 - `sample-target/` — dirty fixture the crew fixes at runtime
 - `runs/` — timestamped run logs, ledger, checkpoints, morning reports
@@ -100,9 +102,9 @@ model too: a free local one via Ollama is the supported route.
 
 ## Night run evidence (2026-12-19)
 
-`runs/night-2026-12-19.log` is one full unattended shift: started
+`runs/night-2026-12-19.log` is one full night shift: started
 2026-12-18T18:57:42Z, `shift complete` 2026-12-19T02:51:17Z —
-7h53m across 26 cycles (15-minute intervals), every cycle's tests
+7h53m across 26 cycles (900s sleep between cycles), every cycle's tests
 passed, final morning report in `runs/morning-report-2026-12-19.md`.
 Honest wrinkles, all visible in the log: the host VM restarted four
 times mid-shift (killing the process each time); each restart
@@ -124,7 +126,9 @@ committed run state.
 
 ## Tools disclosure
 
-Built with Tirion (Sonar's coding agent) and running on Omega.
+Built around Tirion (Sonar's coding agent) and running on Omega:
+Tirion generated `src/chores.mjs` in a logged session and is
+called headlessly per safe issue at runtime.
 Other AI assistance used for planning, drafting and review is
 disclosed in `docs/build-log.md`, session by session, as the
 hackathon rules require.
